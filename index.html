@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechMart — Mobile & Laptop Accessories</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --yellow: #ffd400;
+      --yellow-dark: #e3bb00;
+      --black: #111111;
+      --white: #ffffff;
+      --soft: #f6f6f6;
+      --soft-2: #ededed;
+      --text: #181818;
+      --muted: #6f6f6f;
+      --border: #e3e3e3;
+      --red: #e21b1b;
+      --green: #14883e;
+      --radius: 16px;
+      --shadow: 0 8px 22px rgba(0,0,0,.055);
+      --shadow-sm: 0 3px 10px rgba(0,0,0,.04);
+      --transition: .22s ease;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--soft);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+
+    .container-custom {
+      width: min(100% - 22px, 1220px);
+      margin-inline: auto;
+    }
+
+    .section-padding { padding: 26px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #4d4100;
+      background: rgba(255,212,0,.42);
+      border: 1px solid rgba(227,187,0,.5);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: .01em;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(22px, 5vw, 34px);
+      line-height: 1.12;
+      font-weight: 600;
+      letter-spacing: -.025em;
+    }
+
+    .section-text {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      max-width: 560px;
+    }
+
+    .view-link {
+      flex: 0 0 auto;
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 2px solid var(--yellow);
+      padding-bottom: 2px;
+    }
+
+    .btn-main,
+    .btn-outline-main {
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: .005em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      transition: var(--transition);
+    }
+
+    .btn-main {
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid var(--black);
+    }
+
+    .btn-main:hover {
+      background: var(--white);
+      color: var(--black);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-main {
+      background: var(--white);
+      color: var(--black);
+      border: 1px solid var(--black);
+    }
+
+    .btn-outline-main:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--black);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 34px;
+      overflow: hidden;
+    }
+
+    .top-pill {
+      background: var(--yellow);
+      color: var(--black);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .top-message {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #eeeeee;
+    }
+
+    .top-links {
+      display: none;
+      gap: 18px;
+      white-space: nowrap;
+      color: #dddddd;
+    }
+
+    @media (min-width: 768px) {
+      .top-message { display: none; }
+      .top-links { display: flex; }
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1040;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(0,0,0,.035);
+    }
+
+    .header-main { padding: 10px 0 11px; }
+
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -.025em;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: var(--black);
+      border: 1px solid var(--black);
+      font-weight: 600;
+      flex: 0 0 auto;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--black);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: var(--black);
+      border: 2px solid var(--white);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .search-row { grid-column: 1 / -1; }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 43px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--soft);
+      padding: 0 48px 0 16px;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      background: var(--white);
+      border-color: var(--yellow-dark);
+      box-shadow: 0 0 0 4px rgba(255,212,0,.18);
+    }
+
+    .search-box button {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      width: 35px;
+      height: 35px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--black);
+      display: grid;
+      place-items: center;
+    }
+
+    .desktop-nav {
+      display: none;
+      background: var(--yellow);
+      border-top: 1px solid rgba(0,0,0,.13);
+    }
+
+    .desktop-nav ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .desktop-nav a {
+      display: block;
+      padding: 13px 0;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: .01em;
+    }
+
+    .desktop-nav a:hover { color: #695800; }
+
+    @media (min-width: 992px) {
+      .header-main { padding: 13px 0; }
+      .header-grid {
+        grid-template-columns: auto minmax(330px, 1fr) auto;
+        gap: 20px;
+      }
+      .search-row { grid-column: auto; }
+      .desktop-nav { display: block; }
+      .logo { font-size: 23px; }
+    }
+
+    /* OFFCANVAS */
+    .offcanvas { max-width: 340px; }
+
+    .mobile-menu-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .mobile-menu-link small {
+      display: block;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--yellow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -90px -130px auto;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.09);
+    }
+
+    .hero-wrap {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 18px;
+      align-items: center;
+      padding: 26px 0 28px;
+    }
+
+    .hero-copy { max-width: 610px; }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 13px;
+    }
+
+    .hero-title {
+      margin: 0;
+      color: var(--black);
+      font-size: clamp(34px, 9vw, 72px);
+      line-height: .94;
+      font-weight: 600;
+      letter-spacing: -.075em;
+      text-transform: none;
+    }
+
+    .hero-text {
+      margin: 14px 0 18px;
+      color: #3d3300;
+      max-width: 500px;
+      font-size: 14px;
+      line-height: 1.65;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-media {
+      min-height: 250px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .hero-card {
+      width: min(96%, 390px);
+      background: rgba(255,255,255,.58);
+      border: 1px solid rgba(0,0,0,.12);
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow: 0 24px 50px rgba(0,0,0,.14);
+      backdrop-filter: blur(8px);
+      transform: rotate(-2deg);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 22px;
+      background: var(--white);
+    }
+
+    .deal-chip {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .deal-chip span {
+      display: block;
+      color: var(--yellow);
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    @media (min-width: 768px) {
+      .hero-wrap {
+        grid-template-columns: 1.03fr .97fr;
+        min-height: 470px;
+        padding: 36px 0;
+      }
+      .hero-text { font-size: 15px; }
+      .hero-card img { height: 335px; }
+    }
+
+    /* TRUST STRIP */
+    .trust-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .trust-item {
+      background: var(--white);
+      padding: 13px 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .trust-item i {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: var(--black);
+      flex: 0 0 auto;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trust-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 768px) {
+      .trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .trust-item { padding: 16px; }
+      .trust-item strong { font-size: 13px; }
+    }
+
+    /* CATEGORIES */
+    .category-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 2px 1px 11px;
+      margin-inline: -1px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .category-strip::-webkit-scrollbar { display: none; }
+
+    .category-card {
+      flex: 0 0 116px;
+      scroll-snap-align: start;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      min-height: 142px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .category-card:hover {
+      border-color: var(--yellow-dark);
+      transform: translateY(-2px);
+    }
+
+    .category-img {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--soft-2);
+      margin: 0 auto 9px;
+      border: 3px solid var(--yellow);
+    }
+
+    .category-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .category-card h3 {
+      margin: 0;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .category-card p {
+      margin: 4px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+
+    @media (min-width: 768px) {
+      .category-strip {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        overflow: visible;
+        padding-bottom: 0;
+      }
+      .category-card { flex-basis: auto; min-height: 158px; }
+      .category-img { width: 84px; height: 84px; }
+    }
+
+    /* PRODUCT GRID */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+      transition: var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-media {
+      position: relative;
+      background: #f2f2f2;
+      aspect-ratio: 1 / .86;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .product-card:hover .product-media img { transform: scale(1.055); }
+
+    .badge-label {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 1;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: .02em;
+    }
+
+    .badge-sale {
+      background: var(--yellow);
+      color: var(--black);
+      border: 1px solid rgba(0,0,0,.15);
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      z-index: 1;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,.12);
+      background: rgba(255,255,255,.92);
+      display: grid;
+      place-items: center;
+      color: var(--black);
+    }
+
+    .product-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-name {
+      margin: 0 0 7px;
+      color: var(--black);
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 600;
+      min-height: 34px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .rating {
+      color: #f0a800;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 600;
+      margin-bottom: 8px;
+      white-space: nowrap;
+    }
+
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .new-price {
+      color: var(--black);
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 600;
+    }
+
+    .old-price {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      text-decoration: line-through;
+    }
+
+    .stock {
+      margin: auto 0 9px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .stock.in { color: var(--green); }
+
+    .add-cart {
+      width: 100%;
+      border: 1px solid var(--black);
+      background: var(--white);
+      color: var(--black);
+      border-radius: 999px;
+      padding: 8px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: none;
+      transition: var(--transition);
+    }
+
+    .add-cart:hover,
+    .add-cart.added {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    @media (min-width: 576px) {
+      .product-grid { gap: 14px; }
+      .product-body { padding: 13px; }
+      .product-name { font-size: 14px; }
+      .new-price { font-size: 16px; }
+    }
+
+    @media (min-width: 992px) {
+      .section-padding { padding: 40px 0; }
+      .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+      .product-media { aspect-ratio: 1 / .82; }
+      .product-body { padding: 15px; }
+      .product-name { font-size: 15px; min-height: 40px; }
+      .add-cart { font-size: 12px; padding: 10px 14px; }
+    }
+
+    /* PROMO */
+    .promo-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .promo-card {
+      position: relative;
+      min-height: 210px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--black);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .promo-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .45;
+    }
+
+    .promo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.34));
+    }
+
+    .promo-content {
+      position: relative;
+      z-index: 1;
+      padding: 22px;
+      max-width: 420px;
+    }
+
+    .promo-content h2 {
+      margin: 0;
+      font-size: clamp(25px, 6vw, 43px);
+      line-height: .98;
+      letter-spacing: -.055em;
+      font-weight: 600;
+      text-transform: none;
+    }
+
+    .promo-content p {
+      margin: 10px 0 15px;
+      color: #eeeeee;
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .promo-content .btn-main {
+      background: var(--yellow);
+      color: var(--black);
+      border-color: var(--yellow);
+      min-height: 42px;
+      padding: 10px 16px;
+    }
+
+    @media (min-width: 768px) {
+      .promo-grid { grid-template-columns: 1.35fr .65fr; }
+      .promo-card { min-height: 280px; }
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: var(--yellow);
+      border-radius: var(--radius);
+      padding: 24px 14px;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .newsletter::before,
+    .newsletter::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.08);
+    }
+
+    .newsletter::before { left: -110px; top: -110px; }
+    .newsletter::after { right: -120px; bottom: -120px; }
+
+    .newsletter > * { position: relative; z-index: 1; }
+
+    .newsletter h2 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 7vw, 45px);
+      line-height: 1;
+      letter-spacing: -.055em;
+      font-weight: 600;
+    }
+
+    .newsletter p {
+      margin: 0 auto 18px;
+      max-width: 610px;
+      color: #3d3300;
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .newsletter-form {
+      display: grid;
+      gap: 9px;
+      max-width: 590px;
+      margin-inline: auto;
+    }
+
+    .newsletter-form input {
+      height: 50px;
+      border: 1px solid var(--black);
+      border-radius: 999px;
+      padding: 0 17px;
+      background: var(--white);
+      color: var(--black);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      height: 50px;
+      border: 1px solid var(--black);
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--white);
+      font-weight: 600;
+      text-transform: none;
+    }
+
+    .newsletter-status {
+      min-height: 18px;
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media (min-width: 768px) {
+      .newsletter { padding: 38px; }
+      .newsletter-form { grid-template-columns: 1fr auto; }
+      .newsletter-status { grid-column: 1 / -1; }
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 42px 0 88px;
+      margin-top: 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 26px;
+    }
+
+    .footer h4 {
+      color: var(--yellow);
+      margin: 0 0 13px;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: .01em;
+    }
+
+    .footer p,
+    .footer a,
+    .footer li {
+      color: #d0d0d0;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .footer a:hover { color: var(--yellow); }
+    .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+
+    .socials,
+    .payments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .socials { margin-top: 15px; }
+
+    .socials a {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #333;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+    }
+
+    .payments span {
+      border: 1px solid #333;
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: #dddddd;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid #333;
+      margin-top: 28px;
+      padding-top: 18px;
+      color: #aaaaaa;
+      font-size: 13px;
+    }
+
+    @media (min-width: 768px) {
+      .footer { padding-bottom: 28px; }
+      .footer-grid { grid-template-columns: 1.45fr 1fr 1fr 1fr; }
+    }
+
+    /* MOBILE BOTTOM NAV */
+    .mobile-bottom-nav {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 1050;
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.32);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: hidden;
+    }
+
+    .mobile-bottom-nav a {
+      padding: 9px 4px 8px;
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .mobile-bottom-nav i { font-size: 18px; color: var(--yellow); }
+
+    @media (min-width: 768px) { .mobile-bottom-nav { display: none; } }
+
+    /* SMALL PHONE POLISH */
+    @media (max-width: 360px) {
+      .container-custom { width: min(100% - 18px, 1220px); }
+      .logo { font-size: 18px; }
+      .logo-mark { width: 31px; height: 31px; }
+      .icon-btn { width: 37px; height: 37px; }
+      .hero-title { font-size: 31px; }
+      .product-grid { gap: 8px; }
+      .product-body { padding: 9px; }
+      .product-name { font-size: 12.5px; }
+      .add-cart { font-size: 10px; }
+      .category-card { flex-basis: 106px; }
+    }
+
+    /* ================= LIGHTWEIGHT TYPOGRAPHY OVERRIDES ================= */
+    body {
+      font-weight: 400;
+    }
+
+    .section-title,
+    .hero-title,
+    .newsletter h2,
+    .promo-banner h2 {
+      font-weight: 600;
+      letter-spacing: -0.018em;
+    }
+
+    .logo,
+    .logo-mark,
+    .section-kicker,
+    .view-link,
+    .desktop-nav a,
+    .mobile-menu-link,
+    .top-bar,
+    .top-pill,
+    .hero-label,
+    .category-card h3,
+    .product-name,
+    .rating,
+    .stock,
+    .footer h4,
+    .payments span,
+    .mobile-bottom-nav span {
+      font-weight: 500;
+    }
+
+    .btn-main,
+    .btn-outline-main,
+    .add-cart,
+    .newsletter-form button,
+    .badge-label,
+    .cart-badge,
+    .search-box input,
+    .new-price {
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .product-name {
+      font-size: 13px;
+      line-height: 1.38;
+    }
+
+    .product-card,
+    .category-card,
+    .trust-item,
+    .deal-card {
+      box-shadow: 0 4px 14px rgba(0,0,0,.045);
+    }
+
+    .btn-main,
+    .btn-outline-main,
+    .add-cart {
+      border-width: 1px;
+    }
+
+    .hero-title {
+      line-height: 1.08;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="top-bar">
+    <div class="container-custom top-bar-inner">
+      <span class="top-pill"><i class="bi bi-telephone-fill"></i> +974 1234 5678</span>
+      <span class="top-message">Free delivery on selected tech accessories in Qatar</span>
+      <div class="top-links">
+        <span>Support</span>
+        <span>Store Locator</span>
+        <span>Free Shipping</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-main">
+      <div class="container-custom header-grid">
+        <a href="#" class="logo" aria-label="TechMart home">
+          <span class="logo-mark">T</span>
+          <span>TechMart</span>
+        </a>
+
+        <div class="search-row">
+          <form class="search-box" id="searchForm">
+            <input type="search" placeholder="Search chargers, cases, headphones..." aria-label="Search products">
+            <button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+          </form>
+        </div>
+
+        <div class="header-actions">
+          <a href="#" class="icon-btn d-none d-sm-grid" aria-label="Profile"><i class="bi bi-person"></i></a>
+          <a href="#" class="icon-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></a>
+          <a href="#" class="icon-btn" aria-label="Cart">
+            <i class="bi bi-cart3"></i>
+            <span class="cart-badge" id="cartCount">0</span>
+          </a>
+          <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <div class="container-custom">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#categories">Mobile</a></li>
+          <li><a href="#new">Laptop</a></li>
+          <li><a href="#best">Headphones</a></li>
+          <li><a href="#new">Chargers</a></li>
+          <li><a href="#deals">Deals</a></li>
+          <li><a href="#footer">Contact Us</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+    <div class="offcanvas-header">
+      <a href="#" class="logo" id="mobileMenuLabel">
+        <span class="logo-mark">T</span>
+        <span>TechMart</span>
+      </a>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <a href="#" class="mobile-menu-link"><span>Home<small>Back to homepage</small></span><i class="bi bi-chevron-right"></i></a>
+      <a href="#categories" class="mobile-menu-link"><span>Categories<small>Shop by product type</small></span><i class="bi bi-chevron-right"></i></a>
+      <a href="#new" class="mobile-menu-link"><span>New Arrivals<small>Latest accessories</small></span><i class="bi bi-chevron-right"></i></a>
+      <a href="#best" class="mobile-menu-link"><span>Best Sellers<small>Most popular items</small></span><i class="bi bi-chevron-right"></i></a>
+      <a href="#deals" class="mobile-menu-link"><span>Deals<small>Current offers</small></span><i class="bi bi-chevron-right"></i></a>
+      <a href="#footer" class="mobile-menu-link"><span>Contact<small>Support and store info</small></span><i class="bi bi-chevron-right"></i></a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container-custom hero-wrap">
+        <div class="hero-copy">
+          <span class="hero-label"><i class="bi bi-lightning-charge-fill"></i> Weekend tech deals are live</span>
+          <h1 class="hero-title">Real Gear. Fast Delivery.</h1>
+          <p class="hero-text">Shop mobile cases, GaN chargers, USB-C hubs, headphones, power banks, laptop stands, keyboards, and desk accessories with a clean mobile-first shopping experience.</p>
+          <div class="hero-actions">
+            <a href="#new" class="btn-main">Shop New Arrivals <i class="bi bi-arrow-right"></i></a>
+            <a href="#categories" class="btn-outline-main">Browse Categories</a>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-label="Featured product image">
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80" alt="Premium wireless headphones" width="900" height="650">
+          </div>
+          <div class="deal-chip">Up to <span>35% OFF</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Store benefits">
+      <div class="container-custom trust-grid">
+        <div class="trust-item"><i class="bi bi-truck"></i><div><strong>Fast Delivery</strong><span>Across Qatar</span></div></div>
+        <div class="trust-item"><i class="bi bi-shield-check"></i><div><strong>Warranty</strong><span>Trusted products</span></div></div>
+        <div class="trust-item"><i class="bi bi-arrow-repeat"></i><div><strong>Easy Returns</strong><span>Simple process</span></div></div>
+        <div class="trust-item"><i class="bi bi-headset"></i><div><strong>Support</strong><span>Chat and call</span></div></div>
+      </div>
+    </section>
+
+    <section class="section-padding" id="categories">
+      <div class="container-custom">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker"><i class="bi bi-grid-fill"></i> Shop by category</div>
+            <h2 class="section-title">Popular Categories</h2>
+            <p class="section-text">Real category images replace flat icons. On mobile, this row scrolls smoothly without breaking card sizes.</p>
+          </div>
+          <a href="#" class="view-link d-none d-sm-inline">View All</a>
+        </div>
+
+        <div class="category-strip">
+          <a href="#" class="category-card">
+            <div class="category-img"><img loading="lazy" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=300&q=80" alt="Mobile accessories"></div>
+            <h3>Mobile Gear</h3>
+            <p>Cases, holders</p>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-img"><img loading="lazy" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=300&q=80" alt="Laptop accessories"></div>
+            <h3>Laptop Gear</h3>
+            <p>Hubs, stands</p>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-img"><img loading="lazy" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" alt="Headphones"></div>
+            <h3>Headphones</h3>
+            <p>ANC, gaming</p>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-img"><img loading="lazy" src="https://images.unsplash.com/photo-1616806813413-86ed667bef15?auto=format&fit=crop&w=300&q=80" alt="Charging accessories"></div>
+            <h3>Chargers</h3>
+            <p>USB-C, GaN</p>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-img"><img loading="lazy" src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=300&q=80" alt="Keyboard and desk setup"></div>
+            <h3>Desk Setup</h3>
+            <p>Keyboard, mouse</p>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-img"><img loading="lazy" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80" alt="Watch accessories"></div>
+            <h3>Watch Gear</h3>
+            <p>Bands, docks</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" id="new">
+      <div class="container-custom">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker"><i class="bi bi-stars"></i> Fresh stock</div>
+            <h2 class="section-title">New Arrivals</h2>
+            <p class="section-text">Mobile uses a clean two-column product grid instead of squeezed slider cards.</p>
+          </div>
+          <a href="#" class="view-link d-none d-sm-inline">View All</a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-media">
+              <span class="badge-label badge-sale">Sale</span>
+              <button class="wishlist-btn" aria-label="Add charger to wishlist"><i class="bi bi-heart"></i></button>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80" alt="65W slim GaN USB-C charger">
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">65W Slim GaN USB-C Charger</h3>
+              <div class="rating">★★★★★ 4.9</div>
+              <div class="price-row"><span class="new-price">QAR 149</span><span class="old-price">QAR 189</span></div>
+              <div class="stock in">In stock</div>
+              <button class="add-cart" data-name="65W Slim GaN USB-C Charger">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="badge-label">New</span>
+              <button class="wishlist-btn" aria-label="Add mobile case to wishlist"><i class="bi bi-heart"></i></button>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=600&q=80" alt="Clear magnetic mobile case">
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Clear Magnetic Mobile Case</h3>
+              <div class="rating">★★★★★ 4.8</div>
+              <div class="price-row"><span class="new-price">QAR 79</span><span class="old-price">QAR 99</span></div>
+              <div class="stock in">In stock</div>
+              <button class="add-cart" data-name="Clear Magnetic Mobile Case">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="badge-label">New</span>
+              <button class="wishlist-btn" aria-label="Add USB-C cable to wishlist"><i class="bi bi-heart"></i></button>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1606765962248-7ff407b51667?auto=format&fit=crop&w=600&q=80" alt="Braided USB-C cable">
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">240W Braided USB-C Cable</h3>
+              <div class="rating">★★★★☆ 4.7</div>
+              <div class="price-row"><span class="new-price">QAR 49</span><span class="old-price">QAR 69</span></div>
+              <div class="stock in">In stock</div>
+              <button class="add-cart" data-name="240W Braided USB-C Cable">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="badge-label badge-sale">Sale</span>
+              <button class="wishlist-btn" aria-label="Add USB-C laptop hub to wishlist"><i class="bi bi-heart"></i></button>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=600&q=80" alt="USB-C laptop hub adapter">
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">8-in-1 USB-C Laptop Hub</h3>
+              <div class="rating">★★★★★ 4.9</div>
+              <div class="price-row"><span class="new-price">QAR 199</span><span class="old-price">QAR 249</span></div>
+              <div class="stock">Only 12 left</div>
+              <button class="add-cart" data-name="8-in-1 USB-C Laptop Hub">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" id="deals">
+      <div class="container-custom">
+        <div class="promo-grid">
+          <div class="promo-card">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=80" alt="Laptop accessories deal">
+            <div class="promo-content">
+              <h2>Weekend Tech Deals</h2>
+              <p>Save on chargers, hubs, headphones, laptop stands, and phone accessories.</p>
+              <a href="#best" class="btn-main">Shop Deals</a>
+            </div>
+          </div>
+          <div class="promo-card">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=800&q=80" alt="Wireless earbuds offer">
+            <div class="promo-content">
+              <h2>Audio Sale</h2>
+              <p>Wireless earbuds and headphones for work, gaming, and travel.</p>
+              <a href="#best" class="btn-main">Explore</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" id="best">
+      <div class="container-custom">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker"><i class="bi bi-fire"></i> Most wanted</div>
+            <h2 class="section-title">Best Sellers</h2>
+            <p class="section-text">The layout keeps pricing, rating, stock signal, and cart button readable on phones.</p>
+          </div>
+          <a href="#" class="view-link d-none d-sm-inline">View All</a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-media">
+              <span class="badge-label badge-sale">Hot</span>
+              <button class="wishlist-btn" aria-label="Add power bank to wishlist"><i class="bi bi-heart"></i></button>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1619489646924-b4fce76b1db5?auto=format&fit=crop&w=600&q=80" alt="Magnetic power bank">
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Magnetic 10000mAh Power Bank</h3>
+              <div class="rating">★★★★★ 4.9</div>
+              <div class="price-row"><span class="new-price">QAR 179</span><span class="old-price">QAR 219</span></div>
+              <div class="stock">Only 8 left</div>
+              <button class="add-cart" data-name="Magnetic 10000mAh Power Bank">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="badge-label">Best</span>
+              <button class="wishlist-btn" aria-label="Add headphones to wishlist"><i class="bi bi-heart"></i></button>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=600&q=80" alt="Wireless ANC headphones">
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Wireless ANC Headphones</h3>
+              <div class="rating">★★★★★ 4.8</div>
+              <div class="price-row"><span class="new-price">QAR 229</span><span class="old-price">QAR 279</span></div>
+              <div class="stock">Selling fast</div>
+              <button class="add-cart" data-name="Wireless ANC Headphones">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="badge-label">Best</span>
+              <button class="wishlist-btn" aria-label="Add keyboard to wishlist"><i class="bi bi-heart"></i></button>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80" alt="Low profile wireless keyboard">
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Low Profile Wireless Keyboard</h3>
+              <div class="rating">★★★★☆ 4.7</div>
+              <div class="price-row"><span class="new-price">QAR 159</span><span class="old-price">QAR 199</span></div>
+              <div class="stock in">230 sold this month</div>
+              <button class="add-cart" data-name="Low Profile Wireless Keyboard">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="badge-label badge-sale">Hot</span>
+              <button class="wishlist-btn" aria-label="Add watch dock to wishlist"><i class="bi bi-heart"></i></button>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=600&q=80" alt="Smart watch charging dock">
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Magnetic Watch Charging Dock</h3>
+              <div class="rating">★★★★★ 4.8</div>
+              <div class="price-row"><span class="new-price">QAR 89</span><span class="old-price">QAR 119</span></div>
+              <div class="stock in">In stock</div>
+              <button class="add-cart" data-name="Magnetic Watch Charging Dock">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" id="newsletter">
+      <div class="container-custom">
+        <div class="newsletter">
+          <h2>Get Exclusive Tech Deals</h2>
+          <p>Subscribe for new arrivals, discounts, and accessory bundle offers.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="emailInput" placeholder="Enter your email address" aria-label="Email address">
+            <button type="submit" id="subscribeBtn">Subscribe</button>
+            <div class="newsletter-status" id="newsletterStatus" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container-custom">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="logo">
+            <span class="logo-mark">T</span>
+            <span>TechMart</span>
+          </a>
+          <p class="mt-3">Premium accessories for mobile, laptop, audio, charging, and desk setup needs.</p>
+          <div class="socials">
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#new">New Arrivals</a></li>
+            <li><a href="#best">Best Sellers</a></li>
+            <li><a href="#deals">Deals</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Warranty</a></li>
+            <li><a href="#">Store Locator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Payment Methods</h4>
+          <div class="payments">
+            <span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>COD</span>
+          </div>
+          <h4 class="mt-4">Contact</h4>
+          <ul>
+            <li>support@techmart.com</li>
+            <li>+974 1234 5678</li>
+            <li>Doha, Qatar</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TechMart. All rights reserved.</span>
+        <span>Privacy Policy · Terms & Conditions</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile bottom navigation">
+    <a href="#"><i class="bi bi-house"></i><span>Home</span></a>
+    <a href="#categories"><i class="bi bi-grid"></i><span>Shop</span></a>
+    <a href="#deals"><i class="bi bi-lightning"></i><span>Deals</span></a>
+    <a href="#footer"><i class="bi bi-person"></i><span>Account</span></a>
+  </nav>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(function () {
+      let cartCount = 0;
+
+      $(".add-cart").on("click", function () {
+        cartCount += 1;
+        $("#cartCount").text(cartCount);
+
+        const $btn = $(this);
+        const originalText = $btn.text();
+        $btn.addClass("added").text("Added");
+
+        setTimeout(function () {
+          $btn.removeClass("added").text(originalText);
+        }, 1200);
+      });
+
+      $(".wishlist-btn").on("click", function (e) {
+        e.preventDefault();
+        const $icon = $(this).find("i");
+        $icon.toggleClass("bi-heart bi-heart-fill");
+      });
+
+      $("#newsletterForm").on("submit", function (e) {
+        e.preventDefault();
+        const email = $("#emailInput").val().trim();
+        const $status = $("#newsletterStatus");
+        const $btn = $("#subscribeBtn");
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          $status.text("Please enter a valid email address.").css("color", "#e21b1b");
+          return;
+        }
+
+        $btn.text("Please wait...");
+        $status.text("");
+
+        setTimeout(function () {
+          $btn.text("Subscribed");
+          $status.text("Success! You are now subscribed.").css("color", "#111111");
+          $("#emailInput").val("");
+
+          setTimeout(function () {
+            $btn.text("Subscribe");
+          }, 1500);
+        }, 700);
+      });
+
+      $("#searchForm").on("submit", function (e) {
+        e.preventDefault();
+      });
+    });
+  </script>
+</body>
+</html>
